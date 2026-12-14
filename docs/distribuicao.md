@@ -89,7 +89,9 @@ por Gradle, sem *anti-features* (sem rastreamento, sem rede, sem dependências p
 
 ## Versionamento
 
-- `versionName` = tag sem o `v` (`v1.0.0` → `1.0.0`).
-- `versionCode` = número da execução do workflow de release (sempre crescente).
+- `versionName` = tag sem o `v` (`v1.1.0` → `1.1.0`).
+- `versionCode` = `major*10000 + minor*100 + patch` (`v1.1.0` → `10100`), calculado pelo Gradle
+  a partir do `versionName`; assim o APK do GitHub e o build do F-Droid (que não recebe
+  propriedades extras) têm exatamente o mesmo código de versão.
 - Builds de debug usam o sufixo de aplicação `.debug` e podem conviver com o release no
   mesmo aparelho.
