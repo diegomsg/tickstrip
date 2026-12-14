@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Novo timer</string>
+    <string name="action_start">Iniciar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_resume">Retomar</string>
+    <string name="action_silence">Silenciar</string>
+    <string name="action_remove">Remover</string>
+    <string name="action_pin">Fixar</string>
+    <string name="action_unpin">Desafixar</string>
+    <string name="label_hours">Horas</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Seg</string>
+    <string name="new_timer_title">Novo timer</string>
+    <string name="empty_title">Nenhum timer ainda</string>
+    <string name="empty_hint">Toque em + para criar. Ao silenciar, um timer descartável se remove sozinho.</string>
+    <string name="hint_swipe_right">Arrastar à direita: pausar ou retomar</string>
+    <string name="hint_swipe_left">Arrastar à esquerda: excluir</string>
+    <string name="hint_hold">Segurar 3 s: fixar ou desafixar</string>
+    <string name="state_running">Em andamento</string>
+    <string name="state_paused">Pausado</string>
+    <string name="state_ringing">Tempo esgotado</string>
+    <string name="timer_pinned">Fixado</string>
+    <string name="timer_disposable">Descartável</string>
+    <string name="timer_deleted">Timer excluído</string>
+    <string name="toast_pinned">Timer fixado</string>
+    <string name="toast_unpinned">Timer voltou a ser descartável</string>
+    <string name="channel_service_name">Timers ativos</string>
+    <string name="channel_service_desc">Aviso silencioso que mantém os timers ativos</string>
+    <string name="channel_timers_name">Progresso dos timers</string>
+    <string name="channel_timers_desc">Pausar, retomar ou remover cada timer</string>
+    <string name="channel_alarm_name">Alarmes</string>
+    <string name="channel_alarm_desc">Som e vibração quando um timer chega a zero</string>
+    <string name="notification_service_empty">Nenhum timer</string>
+    <string name="notification_finished_title">Tempo esgotado</string>
+    <string name="notification_finished_body">Seu timer de %1$s terminou</string>
+    <string name="permission_notifications_title">Notificações desativadas</string>
+    <string name="permission_notifications_desc">Sem notificações, um timer não pode tocar.</string>
+    <string name="permission_notifications_action">Permitir</string>
+    <string name="permission_alarms_title">Alarmes exatos bloqueados</string>
+    <string name="permission_alarms_desc">Os timers podem tocar atrasados com o aparelho inativo.</string>
+    <string name="permission_alarms_action">Permitir</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_bring_to_front">Trazer o app para frente</string>
+    <string name="settings_bring_to_front_desc">Mostrar o TickStrip sobre outros apps ao disparar. Requer a permissão de sobreposição.</string>
+    <string name="settings_overlay_needed">Conceder permissão de sobreposição</string>
+    <string name="settings_zero_persistence">Os timers vivem só na memória: nada é armazenado, coletado ou enviado.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d timer ativo</item>
+        <item quantity="other">%d timers ativos</item>
+        <item quantity="many">%d timers ativos</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d timer pausado</item>
+        <item quantity="other">%d timers pausados</item>
+        <item quantity="many">%d timers pausados</item>
+    </plurals>
+</resources>

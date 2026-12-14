@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Nuovo timer</string>
+    <string name="action_start">Avvia</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_undo">Annulla</string>
+    <string name="action_pause">Pausa</string>
+    <string name="action_resume">Riprendi</string>
+    <string name="action_silence">Silenzia</string>
+    <string name="action_remove">Rimuovi</string>
+    <string name="action_pin">Fissa</string>
+    <string name="action_unpin">Sblocca</string>
+    <string name="label_hours">Ore</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Sec</string>
+    <string name="new_timer_title">Nuovo timer</string>
+    <string name="empty_title">Nessun timer</string>
+    <string name="empty_hint">Tocca + per crearne uno. Silenziando un timer usa e getta, si rimuove da solo.</string>
+    <string name="hint_swipe_right">Scorri a destra: pausa o riprendi</string>
+    <string name="hint_swipe_left">Scorri a sinistra: elimina</string>
+    <string name="hint_hold">Tieni premuto 3 s: fissa o sblocca</string>
+    <string name="state_running">In corso</string>
+    <string name="state_paused">In pausa</string>
+    <string name="state_ringing">Tempo scaduto</string>
+    <string name="timer_pinned">Fissato</string>
+    <string name="timer_disposable">Usa e getta</string>
+    <string name="timer_deleted">Timer eliminato</string>
+    <string name="toast_pinned">Timer fissato</string>
+    <string name="toast_unpinned">Il timer è di nuovo usa e getta</string>
+    <string name="channel_service_name">Timer attivi</string>
+    <string name="channel_service_desc">Avviso silenzioso che tiene attivi i timer</string>
+    <string name="channel_timers_name">Avanzamento dei timer</string>
+    <string name="channel_timers_desc">Pausa, riprendi o rimuovi ogni timer</string>
+    <string name="channel_alarm_name">Sveglie</string>
+    <string name="channel_alarm_desc">Suono e vibrazione allo scadere</string>
+    <string name="notification_service_empty">Nessun timer</string>
+    <string name="notification_finished_title">Tempo scaduto</string>
+    <string name="notification_finished_body">Il timer da %1$s è terminato</string>
+    <string name="permission_notifications_title">Notifiche disattivate</string>
+    <string name="permission_notifications_desc">Senza notifiche un timer non può suonare.</string>
+    <string name="permission_notifications_action">Consenti</string>
+    <string name="permission_alarms_title">Sveglie esatte bloccate</string>
+    <string name="permission_alarms_desc">I timer potrebbero suonare in ritardo a dispositivo inattivo.</string>
+    <string name="permission_alarms_action">Consenti</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_bring_to_front">Porta l\'app in primo piano</string>
+    <string name="settings_bring_to_front_desc">Mostra TickStrip sopra le altre app allo scadere. Richiede il permesso di sovrapposizione.</string>
+    <string name="settings_overlay_needed">Concedi il permesso di sovrapposizione</string>
+    <string name="settings_zero_persistence">I timer vivono solo in memoria: nulla viene salvato, raccolto o inviato.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d timer in corso</item>
+        <item quantity="other">%d timer in corso</item>
+        <item quantity="many">%d timer in corso</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d timer in pausa</item>
+        <item quantity="other">%d timer in pausa</item>
+        <item quantity="many">%d timer in pausa</item>
+    </plurals>
+</resources>

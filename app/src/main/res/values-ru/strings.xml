@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Новый таймер</string>
+    <string name="action_start">Запустить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_undo">Отменить</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="action_silence">Выключить сигнал</string>
+    <string name="action_remove">Удалить</string>
+    <string name="action_pin">Закрепить</string>
+    <string name="action_unpin">Открепить</string>
+    <string name="label_hours">Часы</string>
+    <string name="label_minutes">Мин</string>
+    <string name="label_seconds">Сек</string>
+    <string name="new_timer_title">Новый таймер</string>
+    <string name="empty_title">Таймеров пока нет</string>
+    <string name="empty_hint">Нажмите +. Одноразовый таймер исчезает сам после выключения сигнала.</string>
+    <string name="hint_swipe_right">Свайп вправо: пауза или продолжение</string>
+    <string name="hint_swipe_left">Свайп влево: удалить</string>
+    <string name="hint_hold">Удерживайте 3 с: закрепить или открепить</string>
+    <string name="state_running">Идёт</string>
+    <string name="state_paused">На паузе</string>
+    <string name="state_ringing">Время вышло</string>
+    <string name="timer_pinned">Закреплён</string>
+    <string name="timer_disposable">Одноразовый</string>
+    <string name="timer_deleted">Таймер удалён</string>
+    <string name="toast_pinned">Таймер закреплён</string>
+    <string name="toast_unpinned">Таймер снова одноразовый</string>
+    <string name="channel_service_name">Активные таймеры</string>
+    <string name="channel_service_desc">Тихое уведомление, поддерживающее таймеры</string>
+    <string name="channel_timers_name">Ход таймеров</string>
+    <string name="channel_timers_desc">Пауза, продолжение или удаление таймера</string>
+    <string name="channel_alarm_name">Сигналы</string>
+    <string name="channel_alarm_desc">Звук и вибрация при нуле</string>
+    <string name="notification_service_empty">Нет таймеров</string>
+    <string name="notification_finished_title">Время вышло</string>
+    <string name="notification_finished_body">Таймер на %1$s завершён</string>
+    <string name="permission_notifications_title">Уведомления отключены</string>
+    <string name="permission_notifications_desc">Без уведомлений таймер не сможет подать сигнал.</string>
+    <string name="permission_notifications_action">Разрешить</string>
+    <string name="permission_alarms_title">Точные сигналы заблокированы</string>
+    <string name="permission_alarms_desc">Таймеры могут сработать с задержкой в режиме ожидания.</string>
+    <string name="permission_alarms_action">Разрешить</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_bring_to_front">Показывать приложение поверх</string>
+    <string name="settings_bring_to_front_desc">Показывать TickStrip поверх других приложений при срабатывании. Нужно разрешение на наложение.</string>
+    <string name="settings_overlay_needed">Разрешить наложение</string>
+    <string name="settings_zero_persistence">Таймеры живут только в памяти: ничего не сохраняется, не собирается и не отправляется.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d таймер идёт</item>
+        <item quantity="few">%d таймера идут</item>
+        <item quantity="many">%d таймеров идут</item>
+        <item quantity="other">%d таймера идут</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d таймер на паузе</item>
+        <item quantity="few">%d таймера на паузе</item>
+        <item quantity="many">%d таймеров на паузе</item>
+        <item quantity="other">%d таймера на паузе</item>
+    </plurals>
+</resources>

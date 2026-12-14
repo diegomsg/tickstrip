@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">新しいタイマー</string>
+    <string name="action_start">開始</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_resume">再開</string>
+    <string name="action_silence">止める</string>
+    <string name="action_remove">削除</string>
+    <string name="action_pin">固定</string>
+    <string name="action_unpin">固定解除</string>
+    <string name="label_hours">時</string>
+    <string name="label_minutes">分</string>
+    <string name="label_seconds">秒</string>
+    <string name="new_timer_title">新しいタイマー</string>
+    <string name="empty_title">タイマーはまだありません</string>
+    <string name="empty_hint">＋で追加。使い捨てタイマーはアラームを止めると自動で消えます。</string>
+    <string name="hint_swipe_right">右へスワイプ：一時停止 / 再開</string>
+    <string name="hint_swipe_left">左へスワイプ：削除</string>
+    <string name="hint_hold">3秒長押し：固定 / 解除</string>
+    <string name="state_running">実行中</string>
+    <string name="state_paused">一時停止中</string>
+    <string name="state_ringing">時間切れ</string>
+    <string name="timer_pinned">固定済み</string>
+    <string name="timer_disposable">使い捨て</string>
+    <string name="timer_deleted">タイマーを削除しました</string>
+    <string name="toast_pinned">タイマーを固定しました</string>
+    <string name="toast_unpinned">使い捨てタイマーに戻しました</string>
+    <string name="channel_service_name">実行中のタイマー</string>
+    <string name="channel_service_desc">タイマーを維持するサイレント通知</string>
+    <string name="channel_timers_name">タイマーの進捗</string>
+    <string name="channel_timers_desc">各タイマーの一時停止・再開・削除</string>
+    <string name="channel_alarm_name">アラーム</string>
+    <string name="channel_alarm_desc">ゼロになったときの音と振動</string>
+    <string name="notification_service_empty">タイマーなし</string>
+    <string name="notification_finished_title">時間切れ</string>
+    <string name="notification_finished_body">%1$s のタイマーが終了しました</string>
+    <string name="permission_notifications_title">通知がオフです</string>
+    <string name="permission_notifications_desc">通知がないとタイマーは鳴りません。</string>
+    <string name="permission_notifications_action">許可</string>
+    <string name="permission_alarms_title">正確なアラームがブロックされています</string>
+    <string name="permission_alarms_desc">端末が休止中だとタイマーが遅れて鳴ることがあります。</string>
+    <string name="permission_alarms_action">許可</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_bring_to_front">アプリを前面に表示</string>
+    <string name="settings_bring_to_front_desc">タイマー作動時に TickStrip を他のアプリの上に表示します。重ねて表示する権限が必要です。</string>
+    <string name="settings_overlay_needed">重ねて表示を許可</string>
+    <string name="settings_zero_persistence">タイマーはメモリ上だけに存在し、保存・収集・送信は一切ありません。</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="other">%d 個のタイマーが実行中</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="other">%d 個のタイマーが一時停止中</item>
+    </plurals>
+</resources>

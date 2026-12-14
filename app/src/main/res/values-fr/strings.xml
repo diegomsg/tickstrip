@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Nouveau minuteur</string>
+    <string name="action_start">Démarrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_undo">Annuler</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Reprendre</string>
+    <string name="action_silence">Couper</string>
+    <string name="action_remove">Supprimer</string>
+    <string name="action_pin">Épingler</string>
+    <string name="action_unpin">Détacher</string>
+    <string name="label_hours">Heures</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Sec</string>
+    <string name="new_timer_title">Nouveau minuteur</string>
+    <string name="empty_title">Aucun minuteur</string>
+    <string name="empty_hint">Touchez + pour en créer un. Un minuteur jetable se retire de lui-même quand vous coupez l\'alarme.</string>
+    <string name="hint_swipe_right">Glisser à droite : pause ou reprise</string>
+    <string name="hint_swipe_left">Glisser à gauche : supprimer</string>
+    <string name="hint_hold">Maintenir 3 s : épingler ou détacher</string>
+    <string name="state_running">En cours</string>
+    <string name="state_paused">En pause</string>
+    <string name="state_ringing">Temps écoulé</string>
+    <string name="timer_pinned">Épinglé</string>
+    <string name="timer_disposable">Jetable</string>
+    <string name="timer_deleted">Minuteur supprimé</string>
+    <string name="toast_pinned">Minuteur épinglé</string>
+    <string name="toast_unpinned">Le minuteur est de nouveau jetable</string>
+    <string name="channel_service_name">Minuteurs actifs</string>
+    <string name="channel_service_desc">Avis silencieux qui maintient les minuteurs actifs</string>
+    <string name="channel_timers_name">Progression des minuteurs</string>
+    <string name="channel_timers_desc">Mettre en pause, reprendre ou supprimer chaque minuteur</string>
+    <string name="channel_alarm_name">Alarmes</string>
+    <string name="channel_alarm_desc">Son et vibration à zéro</string>
+    <string name="notification_service_empty">Aucun minuteur</string>
+    <string name="notification_finished_title">Temps écoulé</string>
+    <string name="notification_finished_body">Votre minuteur de %1$s est terminé</string>
+    <string name="permission_notifications_title">Notifications désactivées</string>
+    <string name="permission_notifications_desc">Sans notifications, un minuteur ne peut pas sonner.</string>
+    <string name="permission_notifications_action">Autoriser</string>
+    <string name="permission_alarms_title">Alarmes exactes bloquées</string>
+    <string name="permission_alarms_desc">Les minuteurs peuvent sonner en retard quand l\'appareil est inactif.</string>
+    <string name="permission_alarms_action">Autoriser</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_bring_to_front">Amener l\'app au premier plan</string>
+    <string name="settings_bring_to_front_desc">Afficher TickStrip par-dessus les autres apps à l\'échéance. Nécessite l\'autorisation de superposition.</string>
+    <string name="settings_overlay_needed">Accorder l\'autorisation de superposition</string>
+    <string name="settings_zero_persistence">Les minuteurs vivent uniquement en mémoire : rien n\'est stocké, collecté ni envoyé.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d minuteur en cours</item>
+        <item quantity="other">%d minuteurs en cours</item>
+        <item quantity="many">%d minuteurs en cours</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d minuteur en pause</item>
+        <item quantity="other">%d minuteurs en pause</item>
+        <item quantity="many">%d minuteurs en pause</item>
+    </plurals>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">新建计时器</string>
+    <string name="action_start">开始</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_resume">继续</string>
+    <string name="action_silence">静音</string>
+    <string name="action_remove">移除</string>
+    <string name="action_pin">固定</string>
+    <string name="action_unpin">取消固定</string>
+    <string name="label_hours">时</string>
+    <string name="label_minutes">分</string>
+    <string name="label_seconds">秒</string>
+    <string name="new_timer_title">新建计时器</string>
+    <string name="empty_title">还没有计时器</string>
+    <string name="empty_hint">点按 + 添加。静音后，一次性计时器会自动移除。</string>
+    <string name="hint_swipe_right">右滑：暂停或继续</string>
+    <string name="hint_swipe_left">左滑：删除</string>
+    <string name="hint_hold">长按 3 秒：固定或取消固定</string>
+    <string name="state_running">运行中</string>
+    <string name="state_paused">已暂停</string>
+    <string name="state_ringing">时间到</string>
+    <string name="timer_pinned">已固定</string>
+    <string name="timer_disposable">一次性</string>
+    <string name="timer_deleted">计时器已删除</string>
+    <string name="toast_pinned">计时器已固定</string>
+    <string name="toast_unpinned">已恢复为一次性计时器</string>
+    <string name="channel_service_name">活动计时器</string>
+    <string name="channel_service_desc">保持计时器运行的静默通知</string>
+    <string name="channel_timers_name">计时器进度</string>
+    <string name="channel_timers_desc">暂停、继续或移除每个计时器</string>
+    <string name="channel_alarm_name">闹钟</string>
+    <string name="channel_alarm_desc">计时结束时响铃并振动</string>
+    <string name="notification_service_empty">无计时器</string>
+    <string name="notification_finished_title">时间到</string>
+    <string name="notification_finished_body">%1$s 的计时器已结束</string>
+    <string name="permission_notifications_title">通知已关闭</string>
+    <string name="permission_notifications_desc">没有通知权限，计时器无法响铃。</string>
+    <string name="permission_notifications_action">允许</string>
+    <string name="permission_alarms_title">精确闹钟已阻止</string>
+    <string name="permission_alarms_desc">设备休眠时计时器可能延迟响铃。</string>
+    <string name="permission_alarms_action">允许</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_bring_to_front">将应用置于前台</string>
+    <string name="settings_bring_to_front_desc">计时结束时在其他应用上方显示 TickStrip，需要悬浮窗权限。</string>
+    <string name="settings_overlay_needed">授予悬浮窗权限</string>
+    <string name="settings_zero_persistence">计时器仅存于内存：不保存、不收集、不发送任何数据。</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="other">%d 个计时器运行中</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="other">%d 个计时器已暂停</item>
+    </plurals>
+</resources>

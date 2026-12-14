@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Nuevo temporizador</string>
+    <string name="action_start">Iniciar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_resume">Reanudar</string>
+    <string name="action_silence">Silenciar</string>
+    <string name="action_remove">Eliminar</string>
+    <string name="action_pin">Fijar</string>
+    <string name="action_unpin">Desfijar</string>
+    <string name="label_hours">Horas</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Seg</string>
+    <string name="new_timer_title">Nuevo temporizador</string>
+    <string name="empty_title">Aún no hay temporizadores</string>
+    <string name="empty_hint">Toca + para crear uno. Al silenciar, un temporizador desechable se elimina solo.</string>
+    <string name="hint_swipe_right">Desliza a la derecha: pausar o reanudar</string>
+    <string name="hint_swipe_left">Desliza a la izquierda: eliminar</string>
+    <string name="hint_hold">Mantén 3 s: fijar o desfijar</string>
+    <string name="state_running">En marcha</string>
+    <string name="state_paused">En pausa</string>
+    <string name="state_ringing">Tiempo cumplido</string>
+    <string name="timer_pinned">Fijado</string>
+    <string name="timer_disposable">Desechable</string>
+    <string name="timer_deleted">Temporizador eliminado</string>
+    <string name="toast_pinned">Temporizador fijado</string>
+    <string name="toast_unpinned">El temporizador vuelve a ser desechable</string>
+    <string name="channel_service_name">Temporizadores activos</string>
+    <string name="channel_service_desc">Aviso silencioso que mantiene los temporizadores activos</string>
+    <string name="channel_timers_name">Progreso de los temporizadores</string>
+    <string name="channel_timers_desc">Pausar, reanudar o eliminar cada temporizador</string>
+    <string name="channel_alarm_name">Alarmas</string>
+    <string name="channel_alarm_desc">Sonido y vibración al llegar a cero</string>
+    <string name="notification_service_empty">Sin temporizadores</string>
+    <string name="notification_finished_title">Tiempo cumplido</string>
+    <string name="notification_finished_body">Tu temporizador de %1$s terminó</string>
+    <string name="permission_notifications_title">Notificaciones desactivadas</string>
+    <string name="permission_notifications_desc">Sin notificaciones un temporizador no puede sonar.</string>
+    <string name="permission_notifications_action">Permitir</string>
+    <string name="permission_alarms_title">Alarmas exactas bloqueadas</string>
+    <string name="permission_alarms_desc">Los temporizadores podrían sonar tarde con el dispositivo inactivo.</string>
+    <string name="permission_alarms_action">Permitir</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_bring_to_front">Traer la app al frente</string>
+    <string name="settings_bring_to_front_desc">Mostrar TickStrip sobre otras apps al disparar. Requiere el permiso de superposición.</string>
+    <string name="settings_overlay_needed">Conceder permiso de superposición</string>
+    <string name="settings_zero_persistence">Los temporizadores solo viven en memoria: nada se guarda, recopila ni envía.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d temporizador en marcha</item>
+        <item quantity="other">%d temporizadores en marcha</item>
+        <item quantity="many">%d temporizadores en marcha</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d temporizador en pausa</item>
+        <item quantity="other">%d temporizadores en pausa</item>
+        <item quantity="many">%d temporizadores en pausa</item>
+    </plurals>
+</resources>

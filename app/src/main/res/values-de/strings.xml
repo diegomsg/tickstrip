@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="action_new_timer">Neuer Timer</string>
+    <string name="action_start">Starten</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Fortsetzen</string>
+    <string name="action_silence">Stummschalten</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="action_pin">Anheften</string>
+    <string name="action_unpin">Lösen</string>
+    <string name="label_hours">Stunden</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Sek</string>
+    <string name="new_timer_title">Neuer Timer</string>
+    <string name="empty_title">Noch keine Timer</string>
+    <string name="empty_hint">Tippe auf +. Ein Wegwerf-Timer entfernt sich beim Stummschalten selbst.</string>
+    <string name="hint_swipe_right">Nach rechts wischen: Pause oder Fortsetzen</string>
+    <string name="hint_swipe_left">Nach links wischen: löschen</string>
+    <string name="hint_hold">3 s halten: anheften oder lösen</string>
+    <string name="state_running">Läuft</string>
+    <string name="state_paused">Pausiert</string>
+    <string name="state_ringing">Zeit abgelaufen</string>
+    <string name="timer_pinned">Angeheftet</string>
+    <string name="timer_disposable">Wegwerf-Timer</string>
+    <string name="timer_deleted">Timer gelöscht</string>
+    <string name="toast_pinned">Timer angeheftet</string>
+    <string name="toast_unpinned">Timer ist wieder ein Wegwerf-Timer</string>
+    <string name="channel_service_name">Aktive Timer</string>
+    <string name="channel_service_desc">Stiller Hinweis, der Timer am Leben hält</string>
+    <string name="channel_timers_name">Timer-Fortschritt</string>
+    <string name="channel_timers_desc">Jeden Timer pausieren, fortsetzen oder entfernen</string>
+    <string name="channel_alarm_name">Alarme</string>
+    <string name="channel_alarm_desc">Ton und Vibration bei null</string>
+    <string name="notification_service_empty">Keine Timer</string>
+    <string name="notification_finished_title">Zeit abgelaufen</string>
+    <string name="notification_finished_body">Dein Timer über %1$s ist abgelaufen</string>
+    <string name="permission_notifications_title">Benachrichtigungen aus</string>
+    <string name="permission_notifications_desc">Ohne Benachrichtigungen kann ein Timer nicht klingeln.</string>
+    <string name="permission_notifications_action">Erlauben</string>
+    <string name="permission_alarms_title">Exakte Alarme blockiert</string>
+    <string name="permission_alarms_desc">Timer klingeln eventuell verspätet, wenn das Gerät ruht.</string>
+    <string name="permission_alarms_action">Erlauben</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_bring_to_front">App in den Vordergrund holen</string>
+    <string name="settings_bring_to_front_desc">TickStrip beim Auslösen über anderen Apps anzeigen. Benötigt die Überlagerungsberechtigung.</string>
+    <string name="settings_overlay_needed">Überlagerungsberechtigung erteilen</string>
+    <string name="settings_zero_persistence">Timer leben nur im Speicher: nichts wird gespeichert, gesammelt oder gesendet.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d Timer läuft</item>
+        <item quantity="other">%d Timer laufen</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d Timer pausiert</item>
+        <item quantity="other">%d Timer pausiert</item>
+    </plurals>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name" translatable="false">TickStrip</string>
+
+    <string name="action_new_timer">New timer</string>
+    <string name="action_start">Start</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_silence">Silence</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="label_hours">Hours</string>
+    <string name="label_minutes">Min</string>
+    <string name="label_seconds">Sec</string>
+    <string name="new_timer_title">New timer</string>
+    <string name="empty_title">No timers yet</string>
+    <string name="empty_hint">Tap + to add one. When you silence a disposable timer it removes itself.</string>
+    <string name="hint_swipe_right">Swipe right: pause or resume</string>
+    <string name="hint_swipe_left">Swipe left: delete</string>
+    <string name="hint_hold">Hold 3 s: pin or unpin</string>
+    <string name="state_running">Running</string>
+    <string name="state_paused">Paused</string>
+    <string name="state_ringing">Time is up</string>
+    <string name="timer_pinned">Pinned</string>
+    <string name="timer_disposable">Disposable</string>
+    <string name="timer_deleted">Timer deleted</string>
+    <string name="toast_pinned">Timer pinned</string>
+    <string name="toast_unpinned">Timer is disposable again</string>
+    <string name="channel_service_name">Active timers</string>
+    <string name="channel_service_desc">Silent notice that keeps timers alive</string>
+    <string name="channel_timers_name">Timer progress</string>
+    <string name="channel_timers_desc">Pause, resume or remove each timer</string>
+    <string name="channel_alarm_name">Alarms</string>
+    <string name="channel_alarm_desc">Sound and vibration when a timer reaches zero</string>
+    <string name="notification_service_empty">No timers</string>
+    <string name="notification_finished_title">Time is up</string>
+    <string name="notification_finished_body">Your %1$s timer finished</string>
+    <string name="permission_notifications_title">Notifications are off</string>
+    <string name="permission_notifications_desc">Without notifications a timer cannot ring.</string>
+    <string name="permission_notifications_action">Allow</string>
+    <string name="permission_alarms_title">Exact alarms blocked</string>
+    <string name="permission_alarms_desc">Timers may ring late while the device is idle.</string>
+    <string name="permission_alarms_action">Allow</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_bring_to_front">Bring app to the front</string>
+    <string name="settings_bring_to_front_desc">Show TickStrip over other apps when a timer fires. Needs the overlay permission.</string>
+    <string name="settings_overlay_needed">Grant overlay permission</string>
+    <string name="settings_zero_persistence">Timers live only in memory: nothing is stored, collected or sent.</string>
+    <string name="settings_version">TickStrip %1$s</string>
+
+    <plurals name="notification_active_timers">
+        <item quantity="one">%d timer running</item>
+        <item quantity="other">%d timers running</item>
+    </plurals>
+    <plurals name="notification_paused_timers">
+        <item quantity="one">%d timer paused</item>
+        <item quantity="other">%d timers paused</item>
+    </plurals>
+</resources>
