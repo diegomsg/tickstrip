@@ -6,6 +6,12 @@ timers vivem apenas na memória do serviço em primeiro plano e desaparecem quan
 
 `io.github.diegomsg.tickstrip` · minSdk 26 · targetSdk 33 · Kotlin + Jetpack Compose + Material 3
 
+<p align="center">
+  <img src="docs/screenshots/light-timer.png" width="230" alt="Timer em andamento no tema claro" />
+  <img src="docs/screenshots/dark-timer.png" width="230" alt="Timer pausado no tema escuro" />
+  <img src="docs/screenshots/picker.png" width="230" alt="Seletor HH:MM:SS" />
+</p>
+
 ---
 
 ## Comportamento
