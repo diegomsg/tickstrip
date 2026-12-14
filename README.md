@@ -21,7 +21,7 @@ timers vivem apenas na memória do serviço em primeiro plano e desaparecem quan
 | **+** | Abre o seletor `HH:MM:SS`; todo timer nasce **descartável** e já rodando |
 | **Arrastar para a direita** | Pausa / retoma (direção física fixa, mesmo em RTL) |
 | **Arrastar para a esquerda** | Exclui, com `Snackbar` de **Desfazer** |
-| **Segurar 3 s** | Alterna **descartável ↔ fixo**, com feedback tátil e barra de progresso discreta |
+| **Segurar 5 s** | Alterna **descartável ↔ fixo**, com feedback tátil e barra de progresso discreta |
 | **Botão neon à direita** | Pausa / retoma; quando o alarme toca, vira **silenciar** |
 | **Silenciar um descartável** | O timer sai da lista |
 | **Silenciar um fixo** | Volta ao tempo cheio, pausado, pronto para o próximo disparo |
