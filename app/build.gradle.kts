@@ -102,6 +102,11 @@ android {
         unitTests.isReturnDefaultValues = true
     }
 
+    // Reproducible CI and a lockfile that the OSV scanner can audit.
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
