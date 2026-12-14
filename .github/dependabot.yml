@@ -9,17 +9,19 @@ updates:
     # require a coordinated migration (Gradle 9+, new DSL). Minors and patches still flow.
     ignore:
       - dependency-name: "com.android.application"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "com.android.library"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "org.jetbrains.kotlin.android"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "org.jetbrains.kotlin.plugin.compose"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "org.jetbrains.kotlin*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "kotlin"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "org.jetbrains.kotlinx:*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "androidx.compose:compose-bom"
         update-types: ["version-update:semver-major"]
       - dependency-name: "gradle-wrapper"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       androidx-compose:
         patterns:

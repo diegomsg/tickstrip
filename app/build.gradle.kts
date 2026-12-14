@@ -102,15 +102,27 @@ android {
         unitTests.isReturnDefaultValues = true
     }
 
-    // Reproducible CI and a lockfile that the OSV scanner can audit.
+    // Reproducible CI. Locking is deliberately limited to the runtime classpaths that
+    // actually ship in the APK, so the OSV scan reports shipped vulnerabilities and not
+    // the build toolchain's own classpath.
     dependencyLocking {
-        lockAllConfigurations()
+        /* per-configuration, see below */
     }
 
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
     }
+}
+
+val shippedConfigurations = setOf(
+    "debugRuntimeClasspath",
+    "releaseRuntimeClasspath",
+    "testDebugUnitTestRuntimeClasspath",
+)
+
+configurations.matching { it.name in shippedConfigurations }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
 }
 
 dependencies {
