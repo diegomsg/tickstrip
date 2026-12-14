@@ -68,13 +68,15 @@ jobs:
 
       - name: Verify signature
         run: |
+          set -euo pipefail
           APK=$(find app/build/outputs/apk/release -name '*.apk' | head -n1)
           echo "APK: $APK"
-          EXPECTED=$(apksigner verify --print-certs "$APK" | grep -c "Signer #1")
-          if [ "$EXPECTED" -lt 1 ]; then
-            echo "::error::APK is not signed"
-            exit 1
+          APKSIGNER=$(ls -d "${ANDROID_HOME}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n1 || true)
+          if [ -z "$APKSIGNER" ]; then
+            APKSIGNER=$(command -v apksigner)
           fi
+          "$APKSIGNER" verify --print-certs "$APK" | tee certs.txt
+          grep -q "Signer #1 certificate DN" certs.txt
 
       - name: Package artifacts and checksum
         id: package
