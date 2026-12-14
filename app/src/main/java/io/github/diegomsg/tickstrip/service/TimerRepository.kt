@@ -21,6 +21,15 @@ object TimerRepository {
 }
 
 /**
+ * Whether the app UI is on screen. While it is, an alarm rings inside the app (sound and
+ * vibration driven by the service) instead of covering the row with a heads-up notification.
+ */
+object AppVisibility {
+    @Volatile
+    var inForeground: Boolean = false
+}
+
+/**
  * In-memory preference for the optional `SYSTEM_ALERT_WINDOW` boost. Off by default and,
  * like everything else, not persisted.
  */

@@ -40,8 +40,8 @@ android {
         applicationId = "io.github.diegomsg.tickstrip"
         minSdk = 26
         targetSdk = 33
-        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
-        versionName = (project.findProperty("versionName") as String?) ?: "1.0.0"
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 2
+        versionName = (project.findProperty("versionName") as String?) ?: "1.1.0"
 
         resourceConfigurations += listOf("en", "pt-rBR", "es", "it", "fr", "de", "ru", "ja", "zh")
     }

@@ -61,4 +61,9 @@
         <item quantity="other">%d minuteurs en pause</item>
         <item quantity="many">%d minuteurs en pause</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d minuteur sonne</item>
+        <item quantity="other">%d minuteurs sonnent</item>
+        <item quantity="many">%d minuteurs sonnent</item>
+    </plurals>
 </resources>

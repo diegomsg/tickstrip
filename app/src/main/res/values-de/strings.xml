@@ -59,4 +59,8 @@
         <item quantity="one">%d Timer pausiert</item>
         <item quantity="other">%d Timer pausiert</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d Timer klingelt</item>
+        <item quantity="other">%d Timer klingeln</item>
+    </plurals>
 </resources>

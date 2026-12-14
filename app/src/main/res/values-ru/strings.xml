@@ -63,4 +63,10 @@
         <item quantity="many">%d таймеров на паузе</item>
         <item quantity="other">%d таймера на паузе</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d таймер звонит</item>
+        <item quantity="few">%d таймеров звонят</item>
+        <item quantity="many">%d таймеров звонят</item>
+        <item quantity="other">%d таймеров звонят</item>
+    </plurals>
 </resources>

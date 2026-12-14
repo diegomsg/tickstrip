@@ -61,4 +61,9 @@
         <item quantity="other">%d temporizadores en pausa</item>
         <item quantity="many">%d temporizadores en pausa</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d temporizador sonando</item>
+        <item quantity="other">%d temporizadores sonando</item>
+        <item quantity="many">%d temporizadores sonando</item>
+    </plurals>
 </resources>

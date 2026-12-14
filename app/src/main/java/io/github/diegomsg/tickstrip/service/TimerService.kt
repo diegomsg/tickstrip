@@ -3,7 +3,12 @@ package io.github.diegomsg.tickstrip.service
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
+import android.media.RingtoneManager
 import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.os.IBinder
 import android.provider.Settings
 import androidx.core.content.ContextCompat
@@ -39,6 +44,7 @@ class TimerService : Service() {
         const val ACTION_TOGGLE_PIN = "io.github.diegomsg.tickstrip.action.TOGGLE_PIN"
         const val ACTION_RESTORE = "io.github.diegomsg.tickstrip.action.RESTORE"
         const val ACTION_ALARM = "io.github.diegomsg.tickstrip.action.ALARM"
+        const val ACTION_REFRESH = "io.github.diegomsg.tickstrip.action.REFRESH"
 
         const val EXTRA_TIMER_ID = "io.github.diegomsg.tickstrip.extra.TIMER_ID"
         const val EXTRA_DURATION_MS = "io.github.diegomsg.tickstrip.extra.DURATION_MS"
@@ -71,6 +77,12 @@ class TimerService : Service() {
         fun alarmFired(context: Context) {
             send(context, intent(context, ACTION_ALARM))
         }
+
+        /** Re-evaluates notifications and the in-app ring when the UI turns visible/hidden. */
+        fun refresh(context: Context) {
+            if (TimerRepository.timers.value.isEmpty()) return
+            send(context, intent(context, ACTION_REFRESH))
+        }
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -78,6 +90,8 @@ class TimerService : Service() {
     private lateinit var notifications: TimerNotifications
     private var tickerJob: Job? = null
     private var lastNotificationKey: String? = null
+    private var player: MediaPlayer? = null
+    private var vibrator: Vibrator? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -99,6 +113,7 @@ class TimerService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        stopInAppRing()
         tickerJob?.cancel()
         scope.cancel()
         TimerAlarms.cancel(this)
@@ -131,7 +146,7 @@ class TimerService : Service() {
             ACTION_REMOVE -> engine.remove(id)
             ACTION_TOGGLE_PIN -> engine.togglePinned(id)
             ACTION_RESTORE -> restore(intent)
-            ACTION_ALARM -> engine.tick()
+            ACTION_ALARM, ACTION_REFRESH -> engine.tick()
         }
     }
 
@@ -174,11 +189,12 @@ class TimerService : Service() {
 
         val key = records.joinToString("|") {
             "${it.id}:${it.status}:${it.remainingSeconds}:${it.pinned}"
-        }
+        } + ":fg=${AppVisibility.inForeground}"
         if (force || key != lastNotificationKey) {
             lastNotificationKey = key
-            notifications.sync(records)
+            notifications.sync(records, appVisible = AppVisibility.inForeground)
             notifications.updateForeground(records)
+            syncInAppRing(records)
         }
 
         if (records.isEmpty()) {
@@ -189,6 +205,64 @@ class TimerService : Service() {
             return
         }
         TimerAlarms.scheduleNext(this, records)
+    }
+
+    /**
+     * While the UI is visible the alarm plays from the service itself, so the high-importance
+     * heads-up does not cover the timer row the user is looking at.
+     */
+    private fun syncInAppRing(records: List<TimerRecord>) {
+        val shouldRing = AppVisibility.inForeground && records.any { it.isRinging }
+        if (shouldRing) startInAppRing() else stopInAppRing()
+    }
+
+    private fun startInAppRing() {
+        if (player != null) return
+        try {
+            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            if (uri != null) {
+                player = MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ALARM)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build(),
+                    )
+                    setDataSource(this@TimerService, uri)
+                    isLooping = true
+                    prepare()
+                    start()
+                }
+            }
+        } catch (_: Exception) {
+            player = null
+        }
+        try {
+            val v = getSystemService(Vibrator::class.java)
+            if (v != null && v.hasVibrator()) {
+                vibrator = v
+                v.vibrate(VibrationEffect.createWaveform(longArrayOf(0L, 350L, 250L, 350L), 0))
+            }
+        } catch (_: Exception) {
+            vibrator = null
+        }
+    }
+
+    private fun stopInAppRing() {
+        try {
+            player?.stop()
+        } catch (_: Exception) {
+            // already stopped
+        }
+        player?.release()
+        player = null
+        try {
+            vibrator?.cancel()
+        } catch (_: Exception) {
+            // nothing to cancel
+        }
+        vibrator = null
     }
 
     private fun bringToFrontIfRequested(record: TimerRecord) {

@@ -124,13 +124,21 @@ class TimerNotifications(private val context: Context) {
     /** The persistent, silent notification that keeps the foreground service alive. */
     fun foreground(records: List<TimerRecord>): Notification {
         val running = records.count { it.isRunning }
+        val ringing = records.count { it.isRinging }
         val text = when {
             records.isEmpty() -> context.getString(R.string.notification_service_empty)
+            ringing > 0 -> context.resources.getQuantityString(
+                R.plurals.notification_ringing_timers,
+                ringing,
+                ringing,
+            )
+
             running > 0 -> context.resources.getQuantityString(
                 R.plurals.notification_active_timers,
                 running,
                 running,
             )
+
             else -> context.resources.getQuantityString(
                 R.plurals.notification_paused_timers,
                 records.size,
@@ -157,7 +165,7 @@ class TimerNotifications(private val context: Context) {
     }
 
     /** Adds, updates and forgets the per-timer notifications. */
-    fun sync(records: List<TimerRecord>) {
+    fun sync(records: List<TimerRecord>, appVisible: Boolean) {
         val alive = records.map { it.id }.toSet()
         (lowPriorityIds + alarmIds).forEach { id ->
             val timerId = when {
@@ -173,12 +181,23 @@ class TimerNotifications(private val context: Context) {
             val lowId = TIMER_ID_BASE + record.id.toInt()
             val alarmId = ALARM_ID_BASE + record.id.toInt()
             if (record.isRinging) {
-                if (lowId in lowPriorityIds) {
-                    manager?.cancel(lowId)
-                    lowPriorityIds -= lowId
+                if (appVisible) {
+                    // Ringing while the user is looking at the list: keep it in the silent
+                    // channel so the heads-up does not cover the row. The service plays sound.
+                    if (alarmId in alarmIds) {
+                        manager?.cancel(alarmId)
+                        alarmIds -= alarmId
+                    }
+                    notifySafely(lowId, ringingNotification(record))
+                    lowPriorityIds += lowId
+                } else {
+                    if (lowId in lowPriorityIds) {
+                        manager?.cancel(lowId)
+                        lowPriorityIds -= lowId
+                    }
+                    notifySafely(alarmId, alarmNotification(record))
+                    alarmIds += alarmId
                 }
-                notifySafely(alarmId, alarmNotification(record))
-                alarmIds += alarmId
             } else {
                 if (alarmId in alarmIds) {
                     manager?.cancel(alarmId)
@@ -228,6 +247,37 @@ class TimerNotifications(private val context: Context) {
         )
         return builder.build()
     }
+
+    private fun ringingNotification(record: TimerRecord): Notification =
+        NotificationCompat.Builder(context, CHANNEL_TIMERS)
+            .setSmallIcon(R.drawable.ic_stat_timer)
+            .setContentTitle(context.getString(R.string.notification_finished_title))
+            .setContentText(
+                context.getString(
+                    R.string.notification_finished_body,
+                    formatRemaining(record.durationMs),
+                ),
+            )
+            .setContentIntent(contentIntent())
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setShowWhen(false)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .addAction(
+                R.drawable.ic_stat_silence,
+                context.getString(R.string.action_silence),
+                actionIntent(record.id, TimerService.ACTION_SILENCE, 4),
+            )
+            .addAction(
+                R.drawable.ic_stat_pin,
+                context.getString(
+                    if (record.pinned) R.string.action_unpin else R.string.action_pin,
+                ),
+                actionIntent(record.id, TimerService.ACTION_TOGGLE_PIN, 5),
+            )
+            .build()
 
     private fun alarmNotification(record: TimerRecord): Notification {
         val builder = NotificationCompat.Builder(context, CHANNEL_ALARM)

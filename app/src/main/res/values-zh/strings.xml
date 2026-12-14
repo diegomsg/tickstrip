@@ -57,4 +57,8 @@
     <plurals name="notification_paused_timers">
         <item quantity="other">%d 个计时器已暂停</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d 个计时器正在响铃</item>
+        <item quantity="other">%d 个计时器正在响铃</item>
+    </plurals>
 </resources>

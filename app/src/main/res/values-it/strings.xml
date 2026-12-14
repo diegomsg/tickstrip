@@ -61,4 +61,9 @@
         <item quantity="other">%d timer in pausa</item>
         <item quantity="many">%d timer in pausa</item>
     </plurals>
+    <plurals name="notification_ringing_timers">
+        <item quantity="one">%d timer che suona</item>
+        <item quantity="other">%d timer che suonano</item>
+        <item quantity="many">%d timer che suonano</item>
+    </plurals>
 </resources>

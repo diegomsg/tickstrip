@@ -27,6 +27,11 @@ aparelho não adianta nem atrasa um timer. Se o usuário negar alarmes exatos, o
 para `setAndAllowWhileIdle` e avisa na tela. A notificação de cada timer tem botões nativos
 de **Pausar/Retomar** e **Remover**; a do alarme tem **Silenciar** e **Fixar**.
 
+Com o app na tela, o toque sai do próprio serviço (`MediaPlayer` + `Vibrator`) e a notificação
+do alarme vai para o canal silencioso, para o *heads-up* não cobrir a faixa que o usuário está
+vendo. Ao sair do app no meio do toque, o serviço troca para o canal de alarme com som,
+vibração e *full-screen intent* — e volta ao modo silencioso quando o app reaparece.
+
 ### Trazer o app para frente (opcional, desligado por padrão)
 
 Se você conceder `SYSTEM_ALERT_WINDOW` nas configurações, o TickStrip passa a abrir a tela do

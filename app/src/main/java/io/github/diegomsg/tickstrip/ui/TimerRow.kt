@@ -214,7 +214,10 @@ fun TimerRow(
                                     }
                                 }
 
-                                if (change == null || !change.pressed) break
+                                // Only a real pointer-up ends the gesture; a 16 ms
+                                // timeout just means "still holding still".
+                                if (event != null && change == null) break
+                                if (change != null && !change.pressed) break
                             }
                             holdProgress = 0f
                             when {
